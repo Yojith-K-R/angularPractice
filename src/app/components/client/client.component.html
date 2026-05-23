@@ -1,0 +1,57 @@
+<form>
+  
+  <!-- ID -->
+  <div>
+    <label for="id">ID</label><br>
+    <input [(ngModel)]="product.id"
+      type="text" 
+      id="id" 
+      name="id"
+    />
+  </div>
+
+  <br>
+
+  <!-- Name -->
+  <div>
+    <label for="name">Name</label><br>
+    <input [(ngModel)]="product.name"
+      type="text" 
+      id="name" 
+      name="name"
+    />
+  </div>
+
+  <br>
+
+  <!-- Color -->
+  <div>
+    <label for="color">Color</label><br>
+    <input [(ngModel)]="product.data.color"
+      type="text" 
+      id="color" 
+      name="color"
+    />
+  </div>
+
+  <br>
+
+  <!-- Capacity -->
+  <div>
+    <label for="capacity">Capacity</label><br>
+    <input [(ngModel)]="product.data.capacity"
+      type="text" 
+      id="capacity" 
+      name="capacity"
+    />
+  </div>
+
+  <br>
+
+  <button type="submit" (click)="submitForm()" >
+    Submit
+  </button>
+
+</form>
+
+<p>{{products.length}}</p>

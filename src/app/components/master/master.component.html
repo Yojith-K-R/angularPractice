@@ -1,0 +1,48 @@
+<button
+  class="btn btn-primary"
+  [ngClass]="componentName === 'roles' ? 'btn-success' : ''"
+  (click)="displayComponent('roles')"
+>
+  Roles
+</button>
+
+<button
+  class="btn btn-primary"
+  [ngClass]="componentName === 'designation' ? 'btn-success' : ''"
+  (click)="displayComponent('designation')"
+>
+  Designation
+</button>
+
+<div class="roles" *ngIf="componentName === 'roles'">
+    <div class="spinner-border" role="status" *ngIf="isLoading">
+  <!-- <span class="sr-only">Loading...</span> -->
+</div>
+  <app-roles></app-roles>
+
+  <table class="table table-border">
+    <thead>
+      <th>Sl no</th>
+      <th>First name</th>
+      <th>last name</th>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ user.name.title + ". " + user.name.first }}</td>
+        <td>{{ user.name.last }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="designation" *ngIf="componentName === 'designation'">
+  <app-designation></app-designation>
+
+  @for (user of users; track $index) {
+    <div class="card">
+    <div class="card-body"> {{user.name.first}} </div>
+  </div>
+  }
+</div>
+
+<router-outlet></router-outlet>
